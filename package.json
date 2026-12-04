@@ -1,0 +1,73 @@
+{
+  "name": "mdpreview",
+  "type": "module",
+  "version": "0.0.1",
+  "description": "Local cli running a web preview for markdown documents",
+  "keywords": [
+    "markdown",
+    "preview",
+    "md"
+  ],
+  "author": {
+    "name": "James Steinbach"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/jdsteinbach/mdpreview#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jdsteinbach/mdpreview.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jdsteinbach/mdpreview/issues"
+  },
+  "bin": {
+    "mdpreview": "bin/mdpreview"
+  },
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "scripts": {
+    "build": "tsdown && vite build",
+    "dev": "npm run build && concurrently --kill-others --names api,vite --prefix-colors blue,green \"node bin/mdpreview --no-open\" \"vite --host 127.0.0.1 --open\"",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.client.json",
+    "release": "bumpp",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource/alegreya": "^5.3.0",
+    "@fontsource/alegreya-sans": "^5.3.0",
+    "@fontsource/inconsolata": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.1",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "bumpp": "^12.3.0",
+    "concurrently": "^10.0.7",
+    "highlight.js": "^11.11.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1",
+    "tsdown": "^0.23.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.0.5"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@mantine/core": "^9.8.2",
+    "@mantine/hooks": "^9.8.2",
+    "hono": "^4.13.22",
+    "open": "^11.0.4"
+  }
+}

@@ -1,0 +1,84 @@
+.tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  margin: 1px 0;
+}
+
+.subtree {
+  overflow: hidden;
+}
+
+.nodeButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  padding: 6px 12px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text);
+  transition: background-color 120ms ease;
+}
+
+.directory {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.nodeButton:hover {
+  background: var(--bg-hover);
+}
+
+.nodeButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.chevron {
+  display: inline-block;
+  font-size: 0.7rem;
+  transition: transform 140ms ease;
+}
+
+.chevron[data-expanded='true'] {
+  transform: rotate(90deg);
+}
+
+.active {
+  background: var(--bg-active);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.fileDot {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.active .fileDot {
+  color: var(--accent);
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty {
+  margin: 0;
+  padding: 12px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}

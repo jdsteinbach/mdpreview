@@ -1,0 +1,62 @@
+.article {
+  max-width: 78ch;
+  margin: 0 auto;
+}
+
+.status {
+  max-width: 78ch;
+  margin: 0 auto;
+  color: var(--text-muted);
+}
+
+.notice {
+  max-width: 78ch;
+  margin: 0 auto;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.preWrapper {
+  position: relative;
+}
+
+.copyButton {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  height: auto;
+  min-height: 0;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease, background-color 120ms ease;
+}
+
+.preWrapper:hover .copyButton,
+.copyButton:focus-visible {
+  opacity: 1;
+}
+
+.copyButton:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.preWrapper:has(code.hljs) .copyButton {
+  background: var(--code-copy-bg);
+  border-color: var(--code-copy-border);
+  color: var(--code-copy-text);
+}
+
+.preWrapper:has(code.hljs) .copyButton:hover {
+  background: var(--code-copy-hover-bg);
+  color: var(--code-copy-hover-text);
+}
