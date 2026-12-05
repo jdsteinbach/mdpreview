@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Button, createTheme, MantineProvider, Tooltip } from "@mantine/core";
+import { Button, MantineProvider, Tooltip } from "@mantine/core";
 import type {
   ConfigResponse,
   ThemeMode,
@@ -8,16 +8,12 @@ import type {
 import { EmptyState } from "./components/EmptyState.js";
 import { MarkdownPreview } from "./components/MarkdownPreview.js";
 import { SidebarDrawer } from "./components/SidebarDrawer.js";
+import { mantineTheme } from "./theme.js";
 import { formatEffectiveThemeLabel, toggleThemeMode } from "./utils/theme.js";
 import styles from "./App.module.css";
 import { FilesIcon } from "@phosphor-icons/react/dist/icons/Files";
 import { MoonIcon } from "@phosphor-icons/react/dist/icons/Moon";
 import { SunIcon } from "@phosphor-icons/react/dist/icons/Sun";
-
-const mantineTheme = createTheme({
-  fontFamily: "var(--font-sans)",
-  fontFamilyMonospace: "var(--font-mono)",
-});
 
 function readFileParam(): string | null {
   const params = new URLSearchParams(window.location.search);
