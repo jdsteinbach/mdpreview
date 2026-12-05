@@ -165,10 +165,7 @@ export function App() {
     theme === "system" ? (osPrefersDark ? "dark" : "light") : theme;
 
   return (
-    <MantineProvider
-      theme={mantineTheme}
-      forceColorScheme={mantineColorScheme}
-    >
+    <MantineProvider theme={mantineTheme} forceColorScheme={mantineColorScheme}>
       <div className={styles.shell}>
         <header className={styles.header}>
           <div className={styles.headerLeft}>

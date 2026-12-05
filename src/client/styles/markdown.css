@@ -63,7 +63,7 @@
   padding-left: 0.25rem;
 }
 
-.markdown-body input[type='checkbox'] {
+.markdown-body input[type="checkbox"] {
   margin-right: 0.5rem;
   accent-color: var(--accent);
 }

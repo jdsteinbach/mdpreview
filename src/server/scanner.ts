@@ -1,33 +1,33 @@
-import fs from 'node:fs/promises'
-import path from 'node:path'
-import type { TreeNode } from '../shared/types.js'
-import { isMarkdownFile, toPosixPath } from './paths.js'
+import fs from "node:fs/promises";
+import path from "node:path";
+import type { TreeNode } from "../shared/types.js";
+import { isMarkdownFile, toPosixPath } from "./paths.js";
 
 const IGNORED_DIRECTORY_NAMES = new Set([
-  'node_modules',
-  '.git',
-  'dist',
-  'build',
-  '.next',
-  '.turbo',
-  'coverage',
-])
+  "node_modules",
+  ".git",
+  "dist",
+  "build",
+  ".next",
+  ".turbo",
+  "coverage",
+]);
 
 export interface ScanResult {
-  tree: TreeNode[]
-  files: string[]
-  totalFiles: number
+  tree: TreeNode[];
+  files: string[];
+  totalFiles: number;
 }
 
 function shouldSkipDirectory(name: string): boolean {
-  return name.startsWith('.') || IGNORED_DIRECTORY_NAMES.has(name)
+  return name.startsWith(".") || IGNORED_DIRECTORY_NAMES.has(name);
 }
 
 function compareNodes(a: TreeNode, b: TreeNode): number {
   if (a.type !== b.type) {
-    return a.type === 'directory' ? -1 : 1
+    return a.type === "directory" ? -1 : 1;
   }
-  return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
+  return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
 }
 
 async function scanDirectory(
@@ -35,60 +35,63 @@ async function scanDirectory(
   currentDir: string,
   files: string[],
 ): Promise<TreeNode[]> {
-  let entries
+  let entries;
   try {
-    entries = await fs.readdir(currentDir, { withFileTypes: true })
+    entries = await fs.readdir(currentDir, { withFileTypes: true });
   } catch {
-    return []
+    return [];
   }
 
-  const nodes: TreeNode[] = []
+  const nodes: TreeNode[] = [];
 
   for (const entry of entries) {
     if (entry.isDirectory()) {
       if (shouldSkipDirectory(entry.name)) {
-        continue
+        continue;
       }
-      const absSubDir = path.join(currentDir, entry.name)
-      const children = await scanDirectory(rootDir, absSubDir, files)
+      const absSubDir = path.join(currentDir, entry.name);
+      const children = await scanDirectory(rootDir, absSubDir, files);
       if (children.length > 0) {
         nodes.push({
-          type: 'directory',
+          type: "directory",
           name: entry.name,
           path: toPosixPath(path.relative(rootDir, absSubDir)),
           children,
-        })
+        });
       }
-      continue
+      continue;
     }
 
-    if ((entry.isFile() || entry.isSymbolicLink()) && isMarkdownFile(entry.name)) {
-      const absFile = path.join(currentDir, entry.name)
-      const relPath = toPosixPath(path.relative(rootDir, absFile))
-      files.push(relPath)
+    if (
+      (entry.isFile() || entry.isSymbolicLink()) &&
+      isMarkdownFile(entry.name)
+    ) {
+      const absFile = path.join(currentDir, entry.name);
+      const relPath = toPosixPath(path.relative(rootDir, absFile));
+      files.push(relPath);
       nodes.push({
-        type: 'file',
+        type: "file",
         name: entry.name,
         path: relPath,
-      })
+      });
     }
   }
 
-  nodes.sort(compareNodes)
-  return nodes
+  nodes.sort(compareNodes);
+  return nodes;
 }
 
 /**
  * Recursively scan rootDir for markdown files, pruning ignored or empty directories.
  */
 export async function scanMarkdownTree(rootDir: string): Promise<ScanResult> {
-  const files: string[] = []
-  const tree = await scanDirectory(rootDir, rootDir, files)
+  const files: string[] = [];
+  const tree = await scanDirectory(rootDir, rootDir, files);
   return {
     tree,
     files,
     totalFiles: files.length,
-  }
+  };
 }
 
 /**
@@ -100,23 +103,27 @@ export function resolveInitialFile(
   explicitFile?: string | null,
 ): string | null {
   if (explicitFile) {
-    return explicitFile
+    return explicitFile;
   }
 
-  const rootFiles = scan.tree.filter((node) => node.type === 'file')
-  const indexMatch = rootFiles.find((node) => node.name.toLowerCase() === 'index.md')
+  const rootFiles = scan.tree.filter((node) => node.type === "file");
+  const indexMatch = rootFiles.find(
+    (node) => node.name.toLowerCase() === "index.md",
+  );
   if (indexMatch) {
-    return indexMatch.path
+    return indexMatch.path;
   }
 
-  const readmeMatch = rootFiles.find((node) => node.name.toLowerCase() === 'readme.md')
+  const readmeMatch = rootFiles.find(
+    (node) => node.name.toLowerCase() === "readme.md",
+  );
   if (readmeMatch) {
-    return readmeMatch.path
+    return readmeMatch.path;
   }
 
   if (scan.totalFiles === 1) {
-    return scan.files[0] ?? null
+    return scan.files[0] ?? null;
   }
 
-  return null
+  return null;
 }

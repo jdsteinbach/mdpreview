@@ -1,15 +1,15 @@
-import { Drawer } from '@mantine/core'
-import type { TreeNode } from '../../shared/types.js'
-import { FileTree } from './FileTree.js'
-import styles from './SidebarDrawer.module.css'
+import { Drawer } from "@mantine/core";
+import type { TreeNode } from "../../shared/types.js";
+import { FileTree } from "./FileTree.js";
+import styles from "./SidebarDrawer.module.css";
 
 interface SidebarDrawerProps {
-  rootName: string
-  tree: TreeNode[]
-  activeFile: string | null
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  onSelectFile: (filePath: string) => void
+  rootName: string;
+  tree: TreeNode[];
+  activeFile: string | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSelectFile: (filePath: string) => void;
 }
 
 export function SidebarDrawer({
@@ -21,9 +21,9 @@ export function SidebarDrawer({
   onSelectFile,
 }: SidebarDrawerProps) {
   const handleMobileSelect = (filePath: string) => {
-    onSelectFile(filePath)
-    onOpenChange(false)
-  }
+    onSelectFile(filePath);
+    onOpenChange(false);
+  };
 
   return (
     <>
@@ -48,7 +48,7 @@ export function SidebarDrawer({
         position="right"
         size="min(85vw, 300px)"
         title={rootName}
-        closeButtonProps={{ 'aria-label': 'Close file drawer' }}
+        closeButtonProps={{ "aria-label": "Close file drawer" }}
         classNames={{
           overlay: styles.backdrop,
           content: styles.popup,
@@ -67,5 +67,5 @@ export function SidebarDrawer({
         </nav>
       </Drawer>
     </>
-  )
+  );
 }
