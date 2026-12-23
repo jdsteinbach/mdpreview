@@ -46,7 +46,7 @@
     "@hono/node-server": "^2.1.11",
     "@mantine/core": "^9.8.2",
     "@mantine/hooks": "^9.8.2",
-    "hono": "^4.13.22",
+    "hono": "^4.13.28",
     "open": "^11.0.4"
   },
   "devDependencies": {
